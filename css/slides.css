@@ -101,13 +101,14 @@
 .stage-body {
   position: absolute;
   left: 112px;
-  right: 92px;
-  top: 254px;
-  bottom: 66px;
+  right: 112px;
+  top: 236px;
+  bottom: 72px;
   z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  justify-content: center;
+  gap: 24px;
 }
 
 /* ---------- Utilitas Tipografi & Garis ---------- */
@@ -172,7 +173,8 @@
   width: 100%;
   max-height: 550px;
   object-fit: contain;
-  object-position: left center;
+  object-position: center;
+  margin-inline: auto;
   display: block;
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
 }
@@ -454,7 +456,7 @@
   padding: 84px 64px 72px 112px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
 }
 
 .t5-copy-badge {
@@ -489,7 +491,6 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 36px;
-  flex: 1;
 }
 
 .t7-card {
@@ -732,7 +733,6 @@
   flex-direction: column;
   justify-content: center;
   gap: 24px;
-  flex: 1;
 }
 
 .t26-top-row,
@@ -793,7 +793,6 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  flex: 1;
 }
 
 .rm-snake-box {

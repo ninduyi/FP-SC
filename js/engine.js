@@ -11,11 +11,11 @@
 
   const CH = {
     cover: { id: 'cover', label: 'Cover', isCover: true },
-    konteks: { id: 'konteks', label: 'Ringkasan, Konteks & Masalah' },
-    operasional: { id: 'operasional', label: 'Visi, Konsep & Benchmark' },
-    teknologi: { id: 'teknologi', label: 'Smart City, Arsitektur & Teknologi' },
-    pilot: { id: 'pilot', label: 'Investasi, Kelayakan & KPI' },
-    penutup: { id: 'penutup', label: 'Roadmap, Risiko, Legal & Penutup' }
+    konteks: { id: 'konteks', label: 'Latar Belakang & Masalah' },
+    konsep: { id: 'konsep', label: 'Konsep, Inovasi & Pilar Smart City' },
+    teknologi: { id: 'teknologi', label: 'Cara Kerja & Alokasi Dana' },
+    evaluasi: { id: 'evaluasi', label: 'Kelayakan, Timeline & Skenario' },
+    penutup: { id: 'penutup', label: 'Landasan Hukum & Kesimpulan' }
   };
 
   /* ---------- Helper Plate Judul + Corner Number Badge ala Template AUTOMOBILE ---------- */
@@ -455,7 +455,7 @@
       else if (key === 'n') run(() => this.toggleNotes());
       else if (key === 'g' || key === 'o') run(() => this.#toggle(this.overview));
       else if (key === '?' || key === 'h') run(() => this.#toggle(this.help));
-      else if (key === 'd') run(() => this.goToId('teknologi-data'));
+      else if (key === 'd') run(() => this.goToId('cara-kerja-ide'));
     }
 
     goToId(id) {
