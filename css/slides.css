@@ -1,7 +1,7 @@
 /*
- * Surabaya Solar BRT — Template Slide Styles (1920x1080)
- * Mengikuti desain persis AUTOMOBILE - Dark.pptx (#181A2A, #000000, #F8F8F8, #6C7A89, Oswald + Poppins),
- * diganti seluruh temanya dari mobil menjadi BUS / Surabaya Solar BRT.
+ * Surabaya Solar BRT — Centered Visual Layout System (1920x1080)
+ * 100% Poppins typography, judul & konten terpusat simetris, tulisan jelas & besar,
+ * palet biru bersih tanpa warna hijau dan tanpa kotak catatan kuning.
  */
 
 .cv {
@@ -13,7 +13,7 @@
 }
 
 .rise {
-  animation: autoRise 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: autoRise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes autoRise {
@@ -21,125 +21,115 @@
   to { opacity: 1; transform: none; }
 }
 
-/* ---------- Elemen Khas Template: Corner Page Badge & Header ---------- */
+/* ---------- Badge Nomor Sudut & Header Terpusat ---------- */
 .auto-corner-num {
   position: absolute;
   top: 0;
   right: 0;
-  width: 84px;
-  height: 84px;
+  width: 74px;
+  height: 74px;
   z-index: 12;
-  background: var(--slate);
+  background: var(--blue-royal);
+  border-bottom-left-radius: 18px;
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 500;
+  font-size: 24px;
+  font-weight: 700;
   color: #ffffff;
-  letter-spacing: 0.04em;
 }
 
 .auto-plate {
   position: absolute;
-  top: 74px;
+  top: 56px;
   left: 112px;
-  right: 240px;
+  right: 112px;
   z-index: 8;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   pointer-events: none;
 }
 
-.auto-kicker {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 300;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--sky);
-}
-
 .auto-title {
-  margin: 4px 0 6px;
+  margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: 56px;
+  font-size: 48px;
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: #ffffff;
+  max-width: 1380px;
 }
 
 .auto-sub {
   margin: 0;
   font-size: 22px;
-  font-weight: 300;
-  line-height: 1.38;
+  font-weight: 400;
+  line-height: 1.4;
   color: var(--dim);
+  max-width: 1120px;
 }
 
 .plate-beats {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-  height: 5px;
+  display: none;
 }
 
-.plate-beats b {
-  width: 14px;
-  height: 5px;
-  background: rgba(255, 255, 255, 0.2);
-  transition: all 240ms ease;
-}
-
-.plate-beats b.on { background: var(--slate); }
-.plate-beats b.now { width: 38px; background: var(--sky); }
-.plate-beats:has(b:only-child) { display: none; }
-
-/* ---------- Area Konten ---------- */
+/* ---------- Area Konten Terpusat ---------- */
 .stage-body {
   position: absolute;
   left: 112px;
   right: 112px;
-  top: 236px;
+  top: 204px;
   bottom: 72px;
   z-index: 5;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: 24px;
 }
 
-/* ---------- Utilitas Tipografi & Garis ---------- */
-.oswald { font-family: var(--font-display); text-transform: uppercase; }
+/* ---------- Utilitas Tipografi & Kartu ---------- */
+.heading-display,
+.oswald {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
 .eyebrow {
   display: inline-block;
   font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--sky);
 }
-.eyebrow.slate { color: var(--slate-light); }
-.eyebrow.amber { color: var(--amber); }
-.eyebrow.coral { color: var(--coral); }
+
+.glass-card {
+  background: var(--bg-1);
+  border: 1.5px solid var(--edge-strong);
+  border-radius: 14px;
+  padding: 24px 28px;
+}
 
 .clean-list {
+  list-style: none;
   margin: 0;
   padding: 0;
-  list-style: none;
   display: grid;
-  gap: 14px;
+  gap: 11px;
 }
 
 .clean-list li {
   position: relative;
   padding-left: 24px;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 300;
-  line-height: 1.44;
+  line-height: 1.45;
   color: var(--dim);
 }
 
@@ -147,461 +137,316 @@
   content: '';
   position: absolute;
   left: 0;
-  top: 12px;
+  top: 10px;
   width: 9px;
   height: 9px;
+  border-radius: 2px;
   background: var(--sky);
 }
 
-.clean-list.dark li { color: #334155; }
-.clean-list.dark li::before { background: var(--bg-0); }
-
-.note-bar {
-  padding: 14px 22px;
-  border-left: 5px solid var(--sky);
-  background: var(--bg-1);
-  font-size: 21px;
-  font-weight: 300;
-  line-height: 1.45;
-  color: #e2e8f0;
+.clean-list li b {
+  font-weight: 600;
+  color: #ffffff;
 }
 
-.note-bar.warn { border-left-color: var(--amber); }
-.note-bar b { font-weight: 600; color: #ffffff; }
+.clean-list.dark li { color: #334155; }
+.clean-list.dark li b { color: #0f172a; }
+.clean-list.dark li::before { background: var(--blue-royal); }
 
 .table-fig {
   width: 100%;
-  max-height: 550px;
+  max-height: 590px;
   object-fit: contain;
   object-position: center;
   margin-inline: auto;
   display: block;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
 }
 
-/* ---------- TEMPLATE 1: COVER (2x2 Asymmetric Grid — Persis Slide 1 PPTX) ---------- */
-.t1-cover {
+/* ---------- COVER TERPUSAT + BARIS 5 ANGGOTA HORIZONTAL ---------- */
+.cover-hero {
   position: absolute;
   inset: 0;
-  display: grid;
-  grid-template-columns: 710px 1fr;
-  grid-template-rows: 486px 1fr;
-}
-
-.t1-photo {
-  position: relative;
-  overflow: hidden;
-  background: #0f111c;
-}
-
-.t1-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.t1-photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(24, 26, 42, 0.22);
-}
-
-.t1-white-panel {
-  background: var(--bg-white);
-  color: var(--ink-dark);
-  padding: 36px 42px 34px 104px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-}
-
-.t1-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 92px;
-  font-weight: 700;
-  line-height: 0.94;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: #000000;
-}
-
-.t1-title span { color: var(--slate); }
-
-.t1-desc {
-  margin: 14px 0 0;
-  font-size: 19.5px;
-  font-weight: 300;
-  line-height: 1.46;
-  color: #334155;
-  max-width: 540px;
-}
-
-.t1-meta {
-  display: flex;
   align-items: center;
-  gap: 12px;
-  font-family: var(--font-display);
-  font-size: 16.5px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #000000;
-  border-top: 2px solid #cbd5e1;
-  padding-top: 14px;
+  justify-content: center;
+  padding: 72px 112px 76px;
+  text-align: center;
 }
 
-.t1-bottom-tag {
-  position: absolute;
-  right: 48px;
-  bottom: 84px;
-  z-index: 4;
-  background: var(--slate);
-  color: #ffffff;
-  padding: 10px 24px;
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* ---------- TEMPLATE 2: FULL-BLEED HERO OVERLAY (Persis Slide 2 PPTX) ---------- */
-.t2-hero {
-  position: absolute;
-  inset: 0;
-}
-
-.t2-bg {
+.cover-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
 
-.t2-bg img {
+.cover-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.t2-bg::after {
+.cover-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(24, 26, 42, 0.78);
+  background: rgba(8, 15, 32, 0.78);
 }
 
-.t2-content {
+.cover-inner {
   position: relative;
   z-index: 4;
-  height: 100%;
-  padding: 96px 110px 78px 112px;
-  display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 64px;
-  align-items: center;
-}
-
-.t2-stack {
-  margin: 12px 0 28px;
-  font-family: var(--font-display);
-  font-size: 74px;
-  font-weight: 300;
-  line-height: 1.02;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.t2-stack b {
-  font-weight: 700;
-  color: var(--sky);
-  display: block;
-}
-
-.t2-para-pill {
-  display: inline-block;
-  padding: 10px 28px;
-  background: var(--slate);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transform: skewX(-16deg);
-}
-
-.t2-para-pill span {
-  display: inline-block;
-  transform: skewX(16deg);
-}
-
-/* ---------- TEMPLATE 3: CATALOG / SUB-SISTEM (Persis Slide 3 PPTX) ---------- */
-.t3-grid {
-  position: absolute;
-  inset: 0;
-  padding: 74px 96px 64px 112px;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 54px;
-  align-items: stretch;
-}
-
-.t3-hero-box {
-  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  overflow: hidden;
-  background: #0f111c;
-}
-
-.t3-hero-box img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.t3-year-tag {
-  position: absolute;
-  top: 28px;
-  right: 28px;
-  z-index: 3;
-  background: var(--slate);
-  padding: 10px 22px;
-  font-family: var(--font-display);
-  font-size: 22px;
-  letter-spacing: 0.08em;
-  color: #ffffff;
-}
-
-.t3-caption-card {
-  position: relative;
-  z-index: 3;
-  align-self: flex-end;
-  width: 78%;
-  background: rgba(24, 26, 42, 0.92);
-  border-left: 6px solid var(--sky);
-  padding: 22px 26px;
-}
-
-.t3-list {
-  display: grid;
-  gap: 16px;
-  align-content: center;
-}
-
-.t3-row {
-  display: grid;
-  grid-template-columns: 170px 1fr;
-  gap: 22px;
   align-items: center;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--edge);
-}
-
-.t3-row:last-child { border-bottom: 0; padding-bottom: 0; }
-
-.t3-thumb {
-  width: 170px;
-  height: 104px;
-  overflow: hidden;
-  border: 1.5px solid var(--edge-strong);
-  background: var(--bg-1);
-}
-
-.t3-thumb img {
+  gap: 24px;
+  max-width: 1560px;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
-.t3-row h3 {
-  margin: 0 0 4px;
-  font-family: var(--font-display);
-  font-size: 27px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #ffffff;
-}
-
-.t3-row p {
+.cover-title {
   margin: 0;
-  font-size: 18.5px;
-  font-weight: 300;
-  line-height: 1.38;
-  color: var(--dim);
-}
-
-/* ---------- TEMPLATE 5: BLACK LEFT SPLIT + RIGHT PHOTO (Persis Slide 5 PPTX) ---------- */
-.t5-split {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: 760px 1fr;
-}
-
-.t5-left-black {
-  position: relative;
-  background: var(--bg-black);
-  padding: 84px 64px 72px 112px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.t5-copy-badge {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 190px;
-  height: 190px;
-  background: var(--slate);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 24px;
   font-family: var(--font-display);
-  font-size: 24px;
-  letter-spacing: 0.08em;
+  font-size: 92px;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   color: #ffffff;
 }
 
-.t5-right {
-  position: relative;
-  background: var(--bg-0);
-  padding: 84px 90px 70px 64px;
+.cover-title span {
+  color: var(--sky);
+}
+
+.cover-sub {
+  margin: 0;
+  max-width: 960px;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.team-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.team-member {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(17, 31, 60, 0.85);
+  border: 1.5px solid rgba(96, 165, 250, 0.4);
+  text-align: left;
+}
+
+.team-avatar {
+  width: 58px;
+  height: 58px;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--sky);
+  background: var(--blue-royal);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-avatar svg {
+  width: 30px;
+  height: 30px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.team-info {
+  min-width: 0;
+}
+
+.team-name {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.team-role {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--sky);
+}
+
+/* ---------- SLIDE 02: BENTO LATAR BELAKANG TERPUSAT ---------- */
+.bento-2col {
+  width: 100%;
+  max-width: 1500px;
+  display: grid;
   gap: 24px;
 }
 
-/* ---------- TEMPLATE 7: THREE IMAGE CARDS WITH SLATE TABS (Persis Slide 7 PPTX) ---------- */
-.t7-cards {
+.bento-hero-card {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 36px;
+  grid-template-columns: 0.92fr 1.08fr;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid rgba(96, 165, 250, 0.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 }
 
-.t7-card {
+.bento-hero-img {
+  height: 325px;
+  overflow: hidden;
+}
+
+.bento-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bento-hero-copy {
+  padding: 32px 40px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  justify-content: center;
+  gap: 12px;
 }
 
-.t7-img-wrap {
-  position: relative;
-  height: 300px;
-  background: var(--bg-1);
-  overflow: hidden;
+.bento-hero-copy h3 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #0f172a;
 }
 
-.t7-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.bento-hero-copy p {
+  margin: 0;
+  font-size: 20.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #334155;
 }
 
-.t7-tab {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  background: var(--slate);
-  color: #ffffff;
-  padding: 10px 24px;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* ---------- TEMPLATE 8: WIDE TOP IMAGE + SLATE/BLACK SPLIT (Persis Slide 8 PPTX) ---------- */
-.t8-banner {
-  height: 300px;
-  position: relative;
-  overflow: hidden;
-}
-
-.t8-banner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.t8-dual {
+.bento-sub-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 24px;
 }
 
-.t8-slate {
-  background: var(--slate);
-  padding: 28px 36px;
-  color: #ffffff;
-}
-
-.t8-black {
-  background: var(--bg-black);
-  padding: 28px 36px;
-  color: #ffffff;
-}
-
-/* ---------- TEMPLATE 12: REPORT DATA + FLOATING WHITE CARD (Persis Slide 12 PPTX) ---------- */
-.t12-strip {
-  position: relative;
+/* ---------- SLIDE 04: 5 KARTU KONSEP HORIZONTAL (TEKS BESAR) ---------- */
+.concept-5 {
   display: grid;
-  grid-template-columns: 440px 1fr;
-  gap: 44px;
-  align-items: center;
-  padding: 28px 36px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.concept-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
   background: var(--bg-1);
-  border: 1px solid var(--edge);
+  border: 1.5px solid var(--edge-strong);
+  text-align: center;
 }
 
-.t12-white-card {
-  background: var(--pure-white);
-  color: #000000;
-  padding: 34px 36px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+.concept-thumb {
+  position: relative;
+  height: 195px;
+  overflow: hidden;
+  background: var(--bg-0);
 }
 
-.t12-big-year {
-  font-family: var(--font-display);
-  font-size: 84px;
+.concept-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.concept-num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 14px;
+  border-radius: 8px;
+  background: var(--blue-royal);
+  color: #ffffff;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 0.95;
-  color: #000000;
 }
 
-/* ---------- TEMPLATE 13: 2x3 MOSAIC GRID (Persis Slide 13 PPTX) ---------- */
+.concept-body {
+  padding: 24px 18px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.concept-body h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.24;
+  color: #ffffff;
+}
+
+.concept-body p {
+  margin: 0;
+  font-size: 18.5px;
+  font-weight: 300;
+  line-height: 1.48;
+  color: var(--dim);
+}
+
+/* ---------- SLIDE 06: 6 PILAR SMART CITY (3x2 TERPUSAT, TEKS BESAR) ---------- */
 .pilar-grid-ppt {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(3, 1fr);
-  gap: 18px 24px;
-  flex: 1;
-  min-height: 0;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 22px;
+  width: 100%;
 }
 
 .pilar-card {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 18px;
-  align-items: start;
-  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 24px 22px;
   border: 1.5px solid var(--edge-strong);
+  border-radius: 14px;
   background: var(--bg-1);
 }
 
@@ -611,21 +456,23 @@
 }
 
 .pilar-ico {
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
   display: grid;
   place-items: center;
-  background: var(--slate);
+  border-radius: 12px;
+  background: var(--blue-royal);
   color: #ffffff;
 }
 
 .pilar-card.primary .pilar-ico {
-  background: var(--blue-royal);
+  background: var(--sky);
+  color: #0b1426;
 }
 
 .pilar-ico svg {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   stroke: currentColor;
   fill: none;
   stroke-width: 2;
@@ -634,105 +481,61 @@
 }
 
 .pilar-head h3 {
-  margin: 0 0 4px;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 25px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-size: 22px;
+  font-weight: 700;
   color: #ffffff;
 }
 
+.pilar-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
 .pilar-body p {
-  margin: 0 0 8px;
-  font-size: 18.5px;
+  margin: 0;
+  font-size: 18px;
   font-weight: 300;
-  line-height: 1.38;
+  line-height: 1.44;
   color: var(--dim);
 }
 
 .pilar-tags {
   display: inline-block;
-  padding: 2px 12px;
+  padding: 4px 14px;
+  border-radius: 999px;
   background: var(--bg-0);
   border: 1px solid var(--edge-strong);
   font-family: var(--font-display);
-  font-size: 14px;
-  letter-spacing: 0.08em;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--sky);
 }
 
-/* ---------- TEMPLATE 15: WIDE PHOTO + SLANTED PARALLELOGRAM BASE (Persis Slide 15 PPTX) ---------- */
-.t15-plinth-wrap {
-  position: relative;
-  padding-bottom: 36px;
-}
-
+/* ---------- SHOWCASE FRAME (Slide 05 Inovasi) ---------- */
 .t15-plinth-img {
   width: 100%;
-  height: 340px;
+  height: 315px;
   object-fit: cover;
   display: block;
-  border: 2px solid var(--edge-strong);
+  border-radius: 14px;
+  border: 1.5px solid var(--edge-strong);
+  box-shadow: 0 18px 40px rgba(4, 10, 26, 0.45);
 }
 
-.t15-plinth-base {
-  width: 56%;
-  height: 36px;
-  margin: 0 auto;
-  background: var(--slate);
-  transform: skewX(-24deg);
-}
-
-/* ---------- TEMPLATE 16: LOWER-LEFT WHITE PANEL + RIGHT PHOTO (Persis Slide 16 PPTX) ---------- */
-.t16-split {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: 740px 1fr;
-}
-
-.t16-left {
-  display: flex;
-  flex-direction: column;
-}
-
-.t16-left-top {
-  background: var(--bg-0);
-  padding: 78px 54px 36px 112px;
-}
-
-.t16-left-white {
-  flex: 1;
-  background: var(--bg-white);
-  color: var(--ink-dark);
-  padding: 40px 54px 54px 112px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 18px;
-}
-
-.t16-right-photo {
-  position: relative;
-  overflow: hidden;
-  background: var(--bg-1);
-}
-
-.t16-right-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* ---------- TEMPLATE 26: PARALLELOGRAM TIMELINE (Persis Slide 26 PPTX) ---------- */
+/* ---------- SLIDE 10: TIMELINE TERPUSAT ---------- */
 .t26-timeline {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 24px;
+  width: 100%;
 }
 
 .t26-top-row,
@@ -751,56 +554,55 @@
 .t26-para {
   height: 62px;
   background: var(--pure-white);
-  color: #000000;
+  border-radius: 10px;
+  color: #0f172a;
   display: grid;
   place-items: center;
-  transform: skewX(-22deg);
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: 0.06em;
 }
 
 .t26-para.active {
   background: var(--sky);
-  color: #000000;
+  color: #0b1426;
 }
 
-.t26-para span {
-  transform: skewX(22deg);
+.t26-card {
+  text-align: center;
 }
 
 .t26-card h4 {
   margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: 25px;
-  font-weight: 600;
-  text-transform: uppercase;
+  font-size: 22px;
+  font-weight: 700;
   color: var(--sky);
 }
 
 .t26-card p {
   margin: 0;
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 300;
-  line-height: 1.4;
+  line-height: 1.44;
   color: var(--dim);
 }
 
-/* ---------- WINDING ROADMAP (Slide 10 Alur Penumpang) ---------- */
+/* ---------- SLIDE 07: ROADMAP CARA KERJA ---------- */
 .roadmap-snake {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  width: 100%;
 }
 
 .rm-snake-box {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 58px;
-  padding: 8px 0;
+  gap: 50px;
+  padding: 6px 0;
 }
 
 .rm-svg-track {
@@ -818,14 +620,14 @@
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 48px;
+  gap: 44px;
 }
 
 .rm-step {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
 }
 
 .rm-pin-row {
@@ -836,23 +638,23 @@
 }
 
 .rm-pin {
-  width: 60px;
-  height: 60px;
+  width: 58px;
+  height: 58px;
   flex: none;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--slate);
+  background: var(--blue-royal);
   border: 3px solid var(--sky);
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   color: #ffffff;
   box-shadow: 0 0 0 8px var(--bg-0);
 }
 
 .rm-pin.alt {
-  background: var(--blue-royal);
+  background: var(--bg-2);
   border-color: #ffffff;
 }
 
@@ -865,139 +667,161 @@
 .rm-step h4 {
   margin: 2px 0 0;
   font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 600;
-  text-transform: uppercase;
+  font-size: 23px;
+  font-weight: 700;
   color: #ffffff;
 }
 
 .rm-step p {
   margin: 0;
-  font-size: 20.5px;
+  font-size: 19px;
   font-weight: 300;
-  line-height: 1.42;
+  line-height: 1.44;
   color: var(--dim);
 }
 
-/* ---------- APP MOCKUP FRAME & BARS ---------- */
-.app-frame {
-  border: 1.5px solid var(--edge-strong);
-  background: var(--bg-1);
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.app-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 22px;
-  background: var(--bg-black);
-  border-bottom: 1px solid var(--edge);
-}
-
-.app-tabs { display: flex; gap: 8px; }
-
-.app-tab {
-  padding: 8px 16px;
-  border: 1px solid var(--edge-strong);
-  background: transparent;
-  font-family: var(--font-display);
-  font-size: 16px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-
-.app-tab:hover,
-.app-tab.active {
-  background: var(--slate);
-  border-color: var(--sky);
-  color: #ffffff;
-}
-
-.app-screen {
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  flex: 1;
-}
-
-.mock-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 13px 18px;
-  border: 1px solid var(--edge-strong);
-  background: var(--bg-0);
-}
-
-.mock-row b { font-size: 19px; color: #ffffff; }
-.mock-row span { font-family: var(--font-display); font-size: 18px; color: var(--sky); letter-spacing: 0.05em; }
-
+/* ---------- BARS, GRIDS & PILLS ---------- */
 .bar-track {
-  height: 12px;
+  height: 10px;
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
   overflow: hidden;
 }
 
 .bar-fill {
   height: 100%;
+  border-radius: 999px;
   background: var(--sky);
 }
 
-.split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
-.split-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
-.col-divided { border-left: 1px solid var(--edge); padding-left: 32px; }
-
-.stat-num {
-  font-family: var(--font-display);
-  font-size: 56px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--sky);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.stat-num em {
-  font-style: normal;
-  font-size: 24px;
-  font-weight: 400;
-  color: var(--dim);
-  margin-left: 4px;
-}
-
-.badge-tag {
-  display: inline-block;
-  padding: 4px 14px;
-  background: var(--slate);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 15px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.badge-tag.sky { background: var(--blue-royal); }
-.badge-tag.amber { background: #92400e; color: #fef3c7; }
-
-.ref-cols {
+.split-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 52px;
+  gap: 32px;
+  width: 100%;
 }
 
-.ref-row {
-  padding: 15px 0;
-  border-bottom: 1px solid var(--edge);
+.split-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
 }
 
-.ref-row h3 {
-  margin: 4px 0 0;
-  font-size: 20px;
-  font-weight: 400;
+.cover-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cover-pill {
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: rgba(17, 31, 60, 0.88);
+  border: 1px solid var(--edge-strong);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ice);
+}
+
+/* ---------- SLIDE 13: PENUTUP TERPUSAT ---------- */
+.closing-banner {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--edge-strong);
+  padding: 32px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  background: var(--bg-1);
+}
+
+.closing-banner-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.closing-banner-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.closing-banner-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 17, 36, 0.84);
+}
+
+.closing-banner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  width: 100%;
+}
+
+.t2-para-pill {
+  display: inline-block;
+  flex: none;
+  padding: 15px 36px;
+  background: var(--blue-royal);
+  border-radius: 10px;
   color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.4);
+}
+
+.rekom-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.rekom-card {
+  flex: 0 1 calc(25% - 14px);
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--bg-1);
+  border: 1px solid var(--edge-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.rekom-card span {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blue-royal);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.rekom-card p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.42;
+  color: var(--dim);
 }

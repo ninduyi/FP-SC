@@ -19,17 +19,17 @@
   };
 
   /* ---------- Helper Plate Judul + Corner Number Badge ala Template AUTOMOBILE ---------- */
-  function plateHtml({ tag, title, sub = '', beats = 1, beat = 0, num = '' }) {
+  function plateHtml({ tag = '', title, sub = '', beats = 1, beat = 0, num = '' }) {
     const dots =
       beats > 1
         ? `<div class="plate-beats">${Array.from({ length: beats }, (_, i) => `<b class="${i < beat ? 'on' : i === beat ? 'now' : ''}"></b>`).join('')}</div>`
         : '';
     const corner = num ? `<div class="auto-corner-num" aria-hidden="true">${num}</div>` : '';
+    const displayTitle = title || tag;
     return `
       ${corner}
       <header class="auto-plate">
-        <span class="auto-kicker">${tag}</span>
-        <h1 class="auto-title">${title}</h1>
+        <h1 class="auto-title">${displayTitle}</h1>
         ${sub ? `<p class="auto-sub">${sub}</p>` : ''}
         ${dots}
       </header>`;

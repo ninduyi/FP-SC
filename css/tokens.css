@@ -7,19 +7,19 @@
  */
 
 :root {
-  --bg-void: #0e101a;
-  --bg-0: #181A2A;
-  --bg-1: #202338;
-  --bg-2: #272b45;
-  --bg-black: #000000;
-  --bg-white: #F8F8F8;
-  --pure-white: #FFFFFF;
+  --bg-void: #070d1c;
+  --bg-0: #0b1426;
+  --bg-1: #111f3c;
+  --bg-2: #172b52;
+  --bg-black: #060b16;
+  --bg-white: #f8fafc;
+  --pure-white: #ffffff;
 
-  --slate: #6C7A89;
-  --slate-light: #94a3b8;
-  --gray-1: #B2B2B2;
-  --gray-2: #969696;
-  --gray-3: #5F5F5F;
+  --slate: #1d4ed8;
+  --slate-light: #60a5fa;
+  --gray-1: #cbd5e1;
+  --gray-2: #94a3b8;
+  --gray-3: #475569;
 
   --blue-royal: #2563eb;
   --blue: #3b82f6;
@@ -29,25 +29,25 @@
   --amber: #fbbf24;
   --coral: #fb7185;
 
-  --ink: #FFFFFF;
-  --ink-dark: #181A2A;
-  --dim: #cbd5e1;
-  --muted: #94a3b8;
-  --edge: rgba(108, 122, 137, 0.36);
-  --edge-strong: rgba(148, 163, 184, 0.55);
-  --glass-strong: rgba(16, 18, 30, 0.96);
+  --ink: #ffffff;
+  --ink-dark: #0f172a;
+  --dim: #dbeafe;
+  --muted: #93c5fd;
+  --edge: rgba(56, 189, 248, 0.24);
+  --edge-strong: rgba(96, 165, 250, 0.45);
+  --glass-strong: rgba(11, 20, 38, 0.96);
 
-  --accent: var(--slate);
+  --accent: var(--blue-royal);
 
-  --font-display: 'Oswald', sans-serif;
+  --font-display: 'Poppins', 'Segoe UI', sans-serif;
   --font-body: 'Poppins', 'Segoe UI', sans-serif;
 }
 
-body[data-chapter='cover'] { --accent: #6C7A89; }
-body[data-chapter='konteks'] { --accent: #60a5fa; }
-body[data-chapter='operasional'] { --accent: #38bdf8; }
+body[data-chapter='cover'] { --accent: #2563eb; }
+body[data-chapter='konteks'] { --accent: #3b82f6; }
+body[data-chapter='konsep'] { --accent: #38bdf8; }
 body[data-chapter='teknologi'] { --accent: #60a5fa; }
-body[data-chapter='pilot'] { --accent: #6C7A89; }
+body[data-chapter='evaluasi'] { --accent: #2563eb; }
 body[data-chapter='penutup'] { --accent: #38bdf8; }
 
 *,
